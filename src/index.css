@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-0: 6 7 13;
+    --bg-1: 12 14 26;
+    --fg: 236 239 245;
+    --muted: 148 163 184;
+  }
+
+  :root[data-theme='light'] {
+    /* Keep "light" premium but not white */
+    --bg-0: 10 12 22;
+    --bg-1: 18 22 38;
+    --fg: 240 244 255;
+    --muted: 160 174 192;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[rgb(var(--bg-0))] text-[rgb(var(--fg))] antialiased;
+    margin: 0;
+    background-image:
+      radial-gradient(1200px 600px at 20% -10%, rgba(99,102,241,0.35), transparent 60%),
+      radial-gradient(900px 500px at 90% 10%, rgba(168,85,247,0.30), transparent 55%),
+      radial-gradient(900px 700px at 50% 120%, rgba(34,211,238,0.16), transparent 55%),
+      linear-gradient(to bottom, rgb(var(--bg-0)), rgb(var(--bg-1)));
+    min-height: 100dvh;
+  }
+
+  :root[data-theme='light'] body {
+    background-image:
+      radial-gradient(1200px 600px at 20% -10%, rgba(99,102,241,0.26), transparent 60%),
+      radial-gradient(900px 500px at 90% 10%, rgba(168,85,247,0.22), transparent 55%),
+      radial-gradient(900px 700px at 50% 120%, rgba(34,211,238,0.14), transparent 55%),
+      linear-gradient(to bottom, rgb(var(--bg-0)), rgb(var(--bg-1)));
+  }
+}
+
+@layer utilities {
+  .glass {
+    /* Dark glass to avoid "white panels" */
+    @apply border border-white/10 bg-black/25 backdrop-blur-xl;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+      0 20px 60px rgba(0, 0, 0, 0.35);
+  }
+}
